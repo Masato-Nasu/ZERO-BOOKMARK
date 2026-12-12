@@ -13,6 +13,7 @@ export function normalizeUrl(raw) {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new Error("http / https のページだけ保存できます。");
   }
+  if (url.username || url.password) throw new Error("認証情報を含むURLは保存・復元できません。");
   return url.href;
 }
 
@@ -85,6 +86,7 @@ export function makeFilename(title, url) {
 
 export function extractUrlFromFilename(filename) {
   const name = String(filename ?? "");
+  if (new TextEncoder().encode(name).length > MAX_FILENAME_BYTES + 11) throw new Error("ファイル名が長すぎます。");
   const markerIndex = name.lastIndexOf(MARKER);
   if (markerIndex < 0) throw new Error("ZERO BOOKMARKの復元コードがありません。");
   const code = name.slice(markerIndex + MARKER.length).replace(/\.[A-Za-z0-9_-]{1,10}$/u, "");
