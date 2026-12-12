@@ -1,6 +1,6 @@
 # Privacy Policy for ZERO BOOKMARK
 
-Last updated: September 20, 2026
+Last updated: December 12, 2026
 
 ZERO BOOKMARK is a Chrome extension that saves the current web page as a real 0-byte file whose filename contains the information needed to return to that page.
 
@@ -19,7 +19,7 @@ When a ZERO BOOKMARK file is created:
 - the visible title is also part of the filename;
 - no server-side mapping or account is created.
 
-When a ZERO BOOKMARK file is opened, the URL is decoded locally from the filename and Chrome opens that URL in a new tab.
+When a ZERO BOOKMARK file is opened, the URL is decoded locally from the filename and the destination is shown for explicit confirmation before Chrome opens it in a new tab. Encoded URLs are not encrypted. Filenames may reveal private URLs, including query parameters and fragments; do not share bookmarks containing private access links. URLs containing username/password credentials are rejected.
 
 ## Storage
 

@@ -21,6 +21,7 @@
       <label for="name-input">FILE NAME</label>
       <input id="name-input" type="text" autocomplete="off" spellcheck="false" placeholder="Name this page">
       <button id="save-button" class="primary" type="button">SAVE AS 0 BYTE</button>
+      <p class="status">URLはファイル名から復元できます。秘密のリンクやログイン用トークンを含むURLは共有しないでください。</p>
       <div id="save-status" class="status" aria-live="polite"></div>
     </section>
 
@@ -32,6 +33,7 @@
       <input id="file-input" type="file" hidden>
       <div id="drop-zone">or drop a 0 byte file here</div>
       <div id="open-status" class="status" aria-live="polite"></div>
+      <button id="confirm-open" class="secondary" type="button" hidden>OPEN THIS URL</button>
     </section>
 
     <footer>

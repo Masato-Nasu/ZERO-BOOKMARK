@@ -11,6 +11,9 @@ const dropZone = document.querySelector("#drop-zone");
 const openStatus = document.querySelector("#open-status");
 
 let currentUrl = "";
+let pendingUrl = "";
+const confirmButton = document.querySelector("#confirm-open");
+function clearPending(){pendingUrl="";confirmButton.hidden=true;confirmButton.disabled=false;}
 
 function setStatus(el, message, kind = "") {
   el.textContent = message;
@@ -66,7 +69,8 @@ saveButton.addEventListener("click", () => {
   }
 });
 
-async function openZeroByte(file) {
+function openZeroByte(file) {
+  clearPending();
   setStatus(openStatus, "");
   if (!file) return;
   if (file.size !== 0) {
@@ -75,14 +79,24 @@ async function openZeroByte(file) {
   }
   try {
     const url = extractUrlFromFilename(file.name);
-    await chrome.tabs.create({ url });
-    setStatus(openStatus, "OPENED", "success");
+    pendingUrl = url;
+    setStatus(openStatus, "接続先を確認してください / CHECK DESTINATION:\n" + url);
+    confirmButton.hidden = false;
   } catch (error) {
     setStatus(openStatus, error instanceof Error ? error.message : "開けませんでした。", "error");
   }
 }
 
-openButton.addEventListener("click", () => fileInput.click());
+confirmButton.addEventListener("click", async () => {
+  if(!pendingUrl || confirmButton.disabled) return;
+  const url = pendingUrl;
+  pendingUrl = "";
+  confirmButton.disabled = true;
+  try { await chrome.tabs.create({url:normalizeUrl(url)}); setStatus(openStatus,"OPENED","success"); }
+  catch { setStatus(openStatus,"開けませんでした。","error"); }
+  finally { clearPending(); }
+});
+openButton.addEventListener("click", () => { clearPending(); setStatus(openStatus,""); fileInput.value=""; fileInput.click(); });
 fileInput.addEventListener("change", () => openZeroByte(fileInput.files?.[0]));
 
 dropZone.addEventListener("dragover", event => {
