@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ZERO BOOKMARK",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Save the current web page as a real 0-byte file. The URL lives only in the filename.",
   "permissions": ["activeTab"],
   "action": {
